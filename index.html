@@ -472,6 +472,29 @@
     lucide.createIcons();
 
     // =====================================================================
+    // Force PDF download as named file — bypasses Content-Disposition:inline
+    // =====================================================================
+    document.querySelectorAll('a[download]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const href = this.getAttribute('href');
+            const filename = this.getAttribute('download');
+            fetch(href)
+                .then(res => res.blob())
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                });
+        });
+    });
+
+    // =====================================================================
     // Particle Network Background
     // =====================================================================
     (function() {

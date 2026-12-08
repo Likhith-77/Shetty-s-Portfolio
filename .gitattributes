@@ -1,0 +1,11 @@
+# Treat PDFs and other binary assets as binary — prevents CRLF corruption
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
