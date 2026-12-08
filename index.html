@@ -59,7 +59,7 @@
             </button>
 
             <!-- Download CV Button -->
-            <a href="assets/pdf/Likhith_RajR_Shetty_Resume2026.pdf" download="Likhith_Shetty_Resume.pdf" class="btn-download-cv">
+            <a href="assets/pdf/Likith_RajR_Shetty_CV.pdf" download="Likith_RajR_Shetty_CV.pdf" class="btn-download-cv">
                 <i data-lucide="download"></i> Download CV
             </a>
 
@@ -76,7 +76,7 @@
         <a href="#experience">Experience</a>
         <a href="#achievements">Certifications</a>
         <a href="#contact">Contact</a>
-        <a href="assets/pdf/Likhith_RajR_Shetty_Resume2026.pdf" download="Likhith_Shetty_Resume.pdf" class="mobile-cta">Download CV</a>
+        <a href="assets/pdf/Likith_RajR_Shetty_CV.pdf" download="Likith_RajR_Shetty_CV.pdf" class="mobile-cta">Download CV</a>
     </div>
 </header>
 
@@ -470,29 +470,6 @@
 <script>
     // Initialize Lucide icons
     lucide.createIcons();
-
-    // =====================================================================
-    // Force PDF download as named file — bypasses Content-Disposition:inline
-    // =====================================================================
-    document.querySelectorAll('a[download]').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const href = this.getAttribute('href');
-            const filename = this.getAttribute('download');
-            fetch(href)
-                .then(res => res.blob())
-                .then(blob => {
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = filename;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                });
-        });
-    });
 
     // =====================================================================
     // Particle Network Background
