@@ -868,6 +868,47 @@ body {
     margin-top: -4px;
 }
 
+/* Full-width bento item */
+.bento-item--full {
+    grid-column: span 4;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.bento-ai-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.bento-ai-left .bento-icon {
+    flex-shrink: 0;
+}
+
+.bento-ai-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.ai-tool-badge {
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid;
+}
+
+.ai-tool--claude  { color: #E8692C; border-color: rgba(232, 105, 44, 0.35); background: rgba(232, 105, 44, 0.08); }
+.ai-tool--chatgpt { color: #10b981; border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
+.ai-tool--gemini  { color: #3b82f6; border-color: rgba(59, 130, 246, 0.35);  background: rgba(59, 130, 246, 0.08); }
+.ai-tool--copilot { color: #818cf8; border-color: rgba(129, 140, 248, 0.35); background: rgba(129, 140, 248, 0.08); }
+
 /* Brand colors for icons */
 .brand-aem        { color: #f43f5e; }
 .brand-react      { color: #06b6d4; }
@@ -879,6 +920,7 @@ body {
 .brand-git        { color: #f43f5e; }
 .brand-jira       { color: #0ea5e9; }
 .brand-components { color: #60a5fa; }
+.brand-ai         { color: #a855f7; }
 
 /* ==========================================================================
    Sections Base
@@ -1052,6 +1094,113 @@ body {
     background: var(--accent-blue);
     opacity: 0.6;
 }
+
+/* ==========================================================================
+   Skills — Category Card Layout
+   ========================================================================== */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.skill-category {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-2xl);
+    padding: 28px 26px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-category::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+}
+
+.skill-category--aem::before     { background: linear-gradient(90deg, #f43f5e, #fb923c); }
+.skill-category--frontend::before { background: linear-gradient(90deg, #06b6d4, #3b82f6); }
+.skill-category--tools::before   { background: linear-gradient(90deg, #fbbf24, #f97316); }
+
+.skill-category:hover { transform: translateY(-4px); }
+.skill-category--aem:hover     { box-shadow: 0 12px 36px rgba(244, 63, 94, 0.12); }
+.skill-category--frontend:hover { box-shadow: 0 12px 36px rgba(6, 182, 212, 0.12); }
+.skill-category--tools:hover   { box-shadow: 0 12px 36px rgba(251, 191, 36, 0.12); }
+
+.skill-category-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.skill-category-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.skill-category-icon i { width: 18px; height: 18px; }
+
+.skill-icon--aem      { background: rgba(244, 63, 94, 0.12);   color: #f43f5e; }
+.skill-icon--frontend { background: rgba(6, 182, 212, 0.12);   color: #06b6d4; }
+.skill-icon--tools    { background: rgba(251, 191, 36, 0.12);  color: #fbbf24; }
+
+.skill-category-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-white);
+}
+
+.skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-white);
+    transition: border-color 0.2s ease, background 0.2s ease;
+    cursor: default;
+}
+
+.skill-pill:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--text-dim);
+}
+
+.sp-icon { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* Icon colours */
+.sp-aem    { color: #f43f5e; }
+.sp-purple { color: #a855f7; }
+.sp-blue   { color: #60a5fa; }
+.sp-blue2  { color: #0ea5e9; }
+.sp-green  { color: #10b981; }
+.sp-indigo { color: #818cf8; }
+.sp-cyan   { color: #06b6d4; }
+.sp-yellow { color: #eab308; }
+.sp-orange { color: #e44d26; }
+.sp-orange2{ color: #f97316; }
 
 /* ==========================================================================
    Certifications & Awards — Glassmorphism
@@ -1396,6 +1545,14 @@ body {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1024px) {
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .skill-category:last-child {
+        grid-column: 1 / -1;
+    }
+
     .bento-grid {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -1410,6 +1567,14 @@ body {
 }
 
 @media (max-width: 850px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-category:last-child {
+        grid-column: auto;
+    }
+
     .hero-container {
         grid-template-columns: 1fr;
         text-align: center;
@@ -1552,8 +1717,18 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .bento-item--wide {
+    .bento-item--wide,
+    .bento-item--full {
         grid-column: span 1;
+    }
+
+    .bento-item--full {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bento-ai-tools {
+        justify-content: flex-start;
     }
 }
 
