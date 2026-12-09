@@ -869,15 +869,15 @@ body {
 }
 
 /* Brand colors for icons */
-.brand-aem { color: #f43f5e; }
-.brand-react { color: #06b6d4; }
-.brand-ts { color: #3b82f6; font-size: 1.1rem; }
-.brand-js { color: #eab308; font-size: 1.1rem; }
-.brand-htl { color: #a855f7; font-family: monospace; font-size: 1.1rem; }
-.brand-forms { color: #10b981; }
-.brand-api { color: #f97316; }
-.brand-git { color: #f43f5e; }
-.brand-scss { color: #ec4899; }
+.brand-aem        { color: #f43f5e; }
+.brand-react      { color: #06b6d4; }
+.brand-js         { color: #eab308; font-size: 1.1rem; }
+.brand-html       { color: #e44d26; }
+.brand-htl        { color: #a855f7; font-family: monospace; font-size: 1.1rem; }
+.brand-forms      { color: #10b981; }
+.brand-dam        { color: #818cf8; }
+.brand-git        { color: #f43f5e; }
+.brand-jira       { color: #0ea5e9; }
 .brand-components { color: #60a5fa; }
 
 /* ==========================================================================
